@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap');
+
+:root {
+  --bg-color: #ffffff;
+  --surface-color: #ffffff;
+  --primary-purple: #9945FF;
+  --primary-teal: #29B6AF;
+  --text-primary: #000000;
+  --text-secondary: #555555;
+  --border-width: 3px;
+  --border-radius: 12px;
+  --hard-shadow: 6px 6px 0px 0px #000000;
+  --hard-shadow-hover: 4px 4px 0px 0px #000000;
+  --hard-shadow-active: 2px 2px 0px 0px #000000;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-fast: 0.15s ease-out;
+  --transition-smooth: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+.neobrutal-btn {
+  border: var(--border-width) solid #000;
+  border-radius: var(--border-radius);
+  padding: 12px 24px;
+  font-weight: 700;
+  background: #fff;
+  box-shadow: var(--hard-shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.neobrutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.neobrutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--hard-shadow-active);
+}
+
+.neobrutal-btn.primary {
+  background: var(--primary-teal);
+  color: #000;
+}
+
+.neobrutal-btn.secondary {
+  background: var(--primary-purple);
+  color: #fff;
+}
+
+.neobrutal-card {
+  background: #fff;
+  border: var(--border-width) solid #000;
+  border-radius: 20px;
+  box-shadow: var(--hard-shadow);
+  padding: 40px;
+  transition: var(--transition-smooth);
+}
+
+.neobrutal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 10px 10px 0px 0px #000;
+}
