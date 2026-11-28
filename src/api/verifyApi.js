@@ -6,6 +6,11 @@ async function requestJson(path, options = {}) {
     ...options,
   });
 
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('Backend API is unreachable (set VITE_API_URL to your deployed backend).');
+  }
+
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(data.error || `Request failed (${response.status})`);

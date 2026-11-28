@@ -26,7 +26,7 @@ const Network = () => {
     fetchNetworkStats()
       .then((data) => {
         if (!active) return;
-        setStats(data);
+        setStats({ ...EMPTY_STATS, ...(data || {}) });
         setLiveConnected(true);
       })
       .catch(() => {
@@ -83,7 +83,7 @@ const Network = () => {
               : 'Start backend server (npm run dev:server) to view live registry metrics'}
           </p>
 
-          {stats.recentVerifications.length > 0 && (
+          {Array.isArray(stats.recentVerifications) && stats.recentVerifications.length > 0 && (
             <div style={{ marginTop: '32px', width: '100%', maxWidth: '680px', textAlign: 'left' }}>
               <p style={{ color: '#fff', fontWeight: 700, marginBottom: '12px' }}>Recent Credentials</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
