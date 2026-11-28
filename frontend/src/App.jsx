@@ -3,12 +3,13 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation, useNavigate 
 import { motion } from 'framer-motion';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import { useWalletModal } from '@solana/wallet-adapter-react-ui';
-import { Globe, Mail, Link as LinkIcon, Shield, X, Menu } from 'lucide-react';
+import { Globe, Mail, Link as LinkIcon, X, Menu } from 'lucide-react';
 import './App.css';
 
 import { ENABLE_DEMO, VERIFY_ID_PROGRAM_ID } from './config/env';
 import { SolanaProviders } from './components/SolanaProviders';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { VerifyLogo } from './components/VerifyLogo';
 import { uint8ArrayToBase64 } from './utils/crypto';
 import { anchorCredentialOnChain, mintSbtOnChain } from './solana/verifyProgram';
 import {
@@ -66,13 +67,7 @@ const Navbar = ({ walletConnected, walletAddress, isDemoWallet, handleConnect, h
       className="navbar"
     >
       <Link to="/" className="logo-container" style={{ textDecoration: 'none' }} onClick={() => setMobileMenuOpen(false)}>
-        <div className="logo-scanner">
-          <Shield
-            size={24}
-            color="var(--primary-teal)"
-            style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
-          />
-        </div>
+        <VerifyLogo size={36} />
         <span className="logo">Verify-ID</span>
       </Link>
 
