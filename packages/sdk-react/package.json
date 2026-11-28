@@ -1,0 +1,17 @@
+{
+  "name": "@verify-id/sdk-react",
+  "version": "0.1.0",
+  "description": "React SDK for checking and requesting Verify-ID decentralized credentials on Solana.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0 || ^2.0.0 || ^3.0.0"
+  },
+  "license": "MIT"
+}

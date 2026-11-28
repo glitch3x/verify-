@@ -1,0 +1,14 @@
+{
+  "name": "@verify-id/sdk-node",
+  "version": "0.1.0",
+  "description": "Zero-dependency Node.js server SDK for verifying Verify-ID wallets, DIDs, and Ed25519 issuer attestations.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

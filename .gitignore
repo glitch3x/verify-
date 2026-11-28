@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+backend/data/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
