@@ -5,7 +5,7 @@ use anchor_spl::token_2022::{self, spl_token_2022, MintTo, Token2022};
 use anchor_spl::token_2022::spl_token_2022::extension::ExtensionType;
 use anchor_spl::token_2022::spl_token_2022::state::Mint as SplMint;
 
-declare_id!("Ver1fy1D11111111111111111111111111111111111");
+declare_id!("8Fu5G9CZg327MuGpBeMtfXT9dvtzrjSVZ8KfhKgp99U1");
 
 #[program]
 pub mod verify_id {

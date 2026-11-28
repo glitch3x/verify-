@@ -1,4 +1,5 @@
 const DEFAULT_RPC_URL = 'https://api.devnet.solana.com';
+const DEFAULT_PROGRAM_ID = '8Fu5G9CZg327MuGpBeMtfXT9dvtzrjSVZ8KfhKgp99U1';
 
 async function rpcCall(rpcUrl, method, params) {
   const res = await fetch(rpcUrl, {
@@ -21,7 +22,7 @@ async function rpcCall(rpcUrl, method, params) {
  */
 export function createSolanaIndexer({
   rpcUrl = process.env.SOLANA_RPC_URL || DEFAULT_RPC_URL,
-  programId = process.env.VERIFY_ID_PROGRAM_ID || '',
+  programId = process.env.VERIFY_ID_PROGRAM_ID || DEFAULT_PROGRAM_ID,
 } = {}) {
   let _pollTimer = null;
   let _wsSocket = null;

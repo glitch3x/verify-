@@ -54,6 +54,7 @@ const Dashboard = ({
   existingCredentials,
   onRevokeCredential,
   onAnchorCredential,
+  onMintSbt,
   onRefreshCredentials,
 }) => {
   const { connection } = useConnection();
@@ -63,6 +64,8 @@ const Dashboard = ({
   const [balanceError, setBalanceError] = useState('');
   const [revokingDid, setRevokingDid] = useState('');
   const [anchoringDid, setAnchoringDid] = useState('');
+  const [mintingDid, setMintingDid] = useState('');
+  const [sbtTxByDid, setSbtTxByDid] = useState({});
   const [actionError, setActionError] = useState('');
   const [copiedDid, setCopiedDid] = useState('');
   const [shareCred, setShareCred] = useState(null);
@@ -138,6 +141,20 @@ const Dashboard = ({
       setActionError(err?.message || 'Failed to anchor transaction on Solana.');
     } finally {
       setAnchoringDid('');
+    }
+  };
+
+  const handleMintSbt = async (cred) => {
+    if (!onMintSbt) return;
+    setActionError('');
+    setMintingDid(cred.did);
+    try {
+      const { txSignature } = await onMintSbt(cred);
+      setSbtTxByDid((prev) => ({ ...prev, [cred.did]: txSignature }));
+    } catch (err) {
+      setActionError(err?.message || 'Unable to mint Token-2022 SBT.');
+    } finally {
+      setMintingDid('');
     }
   };
 
@@ -286,6 +303,27 @@ const Dashboard = ({
                               style={{ padding: '10px 14px', textDecoration: 'none', color: '#047857' }}
                             >
                               <ExternalLink size={16} /> On-Chain Tx
+                            </a>
+                          )}
+                          {isActive && isRealWallet && cred.onChainConfirmed && onMintSbt && !sbtTxByDid[cred.did] && (
+                            <button
+                              className="neobrutal-btn primary"
+                              style={{ padding: '10px 14px' }}
+                              disabled={mintingDid === cred.did}
+                              onClick={() => handleMintSbt(cred)}
+                            >
+                              {mintingDid === cred.did ? 'Minting SBT...' : 'Mint SBT Badge'}
+                            </button>
+                          )}
+                          {sbtTxByDid[cred.did] && (
+                            <a
+                              href={`https://explorer.solana.com/tx/${sbtTxByDid[cred.did]}?cluster=${SOLANA_CLUSTER}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="neobrutal-btn"
+                              style={{ padding: '10px 14px', textDecoration: 'none', color: 'var(--primary-purple)' }}
+                            >
+                              <ExternalLink size={16} /> SBT Minted
                             </a>
                           )}
                           <button className="neobrutal-btn" style={{ padding: '10px 14px' }} onClick={() => setShareCred(cred)}>

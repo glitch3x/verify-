@@ -5,10 +5,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-verify_id = "Ver1fy1D11111111111111111111111111111111111"
+verify_id = "8Fu5G9CZg327MuGpBeMtfXT9dvtzrjSVZ8KfhKgp99U1"
 
 [programs.devnet]
-verify_id = "Ver1fy1D11111111111111111111111111111111111"
+verify_id = "8Fu5G9CZg327MuGpBeMtfXT9dvtzrjSVZ8KfhKgp99U1"
 
 [registry]
 url = "https://api.apr.dev"

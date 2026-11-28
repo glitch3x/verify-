@@ -1,0 +1,176 @@
+{
+  "version": "0.0.0",
+  "name": "verify_id",
+  "instructions": [
+    {
+      "name": "initializeProtocol",
+      "accounts": [
+        { "name": "config", "isMut": true, "isSigner": false },
+        { "name": "admin", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "issuerAuthority", "type": "pubkey" }
+      ]
+    },
+    {
+      "name": "issueCredential",
+      "accounts": [
+        { "name": "config", "isMut": true, "isSigner": false },
+        { "name": "credential", "isMut": true, "isSigner": false },
+        { "name": "nullifierRecord", "isMut": true, "isSigner": false },
+        { "name": "authority", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "verificationType", "type": "u8" },
+        { "name": "commitment", "type": { "array": ["u8", 32] } },
+        { "name": "nullifier", "type": { "array": ["u8", 32] } },
+        { "name": "expiresAt", "type": "i64" }
+      ]
+    },
+    {
+      "name": "updateCredential",
+      "accounts": [
+        { "name": "credential", "isMut": true, "isSigner": false },
+        { "name": "authority", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "verificationType", "type": "u8" },
+        { "name": "commitment", "type": { "array": ["u8", 32] } },
+        { "name": "expiresAt", "type": "i64" }
+      ]
+    },
+    {
+      "name": "revokeCredential",
+      "accounts": [
+        { "name": "config", "isMut": false, "isSigner": false },
+        { "name": "credential", "isMut": true, "isSigner": false },
+        { "name": "signer", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "verificationType", "type": "u8" }
+      ]
+    },
+    {
+      "name": "assertVerified",
+      "accounts": [
+        { "name": "credential", "isMut": false, "isSigner": false },
+        { "name": "authority", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "verificationType", "type": "u8" }
+      ]
+    },
+    {
+      "name": "issueSbt",
+      "accounts": [
+        { "name": "config", "isMut": false, "isSigner": false },
+        { "name": "credential", "isMut": false, "isSigner": false },
+        { "name": "sbtMint", "isMut": true, "isSigner": false },
+        { "name": "sbtTokenAccount", "isMut": true, "isSigner": false },
+        { "name": "authority", "isMut": true, "isSigner": true },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false },
+        { "name": "associatedTokenProgram", "isMut": false, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "verificationType", "type": "u8" }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ProtocolConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "admin", "type": "pubkey" },
+          { "name": "issuerAuthority", "type": "pubkey" },
+          { "name": "totalIssued", "type": "u64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "CredentialRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "pubkey" },
+          { "name": "issuer", "type": "pubkey" },
+          { "name": "verificationType", "type": "u8" },
+          { "name": "commitment", "type": { "array": ["u8", 32] } },
+          { "name": "nullifier", "type": { "array": ["u8", 32] } },
+          { "name": "issuedAt", "type": "i64" },
+          { "name": "expiresAt", "type": "i64" },
+          { "name": "revoked", "type": "bool" },
+          { "name": "revokedAt", "type": "i64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "NullifierRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "nullifier", "type": { "array": ["u8", 32] } },
+          { "name": "authority", "type": "pubkey" },
+          { "name": "issuedAt", "type": "i64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "credentialIssued",
+      "fields": [
+        { "name": "authority", "type": "pubkey", "index": false },
+        { "name": "verificationType", "type": "u8", "index": false },
+        { "name": "commitment", "type": { "array": ["u8", 32] }, "index": false },
+        { "name": "nullifier", "type": { "array": ["u8", 32] }, "index": false },
+        { "name": "issuedAt", "type": "i64", "index": false },
+        { "name": "expiresAt", "type": "i64", "index": false }
+      ]
+    },
+    {
+      "name": "credentialUpdated",
+      "fields": [
+        { "name": "authority", "type": "pubkey", "index": false },
+        { "name": "verificationType", "type": "u8", "index": false },
+        { "name": "commitment", "type": { "array": ["u8", 32] }, "index": false },
+        { "name": "expiresAt", "type": "i64", "index": false }
+      ]
+    },
+    {
+      "name": "credentialRevoked",
+      "fields": [
+        { "name": "authority", "type": "pubkey", "index": false },
+        { "name": "verificationType", "type": "u8", "index": false },
+        { "name": "revokedAt", "type": "i64", "index": false }
+      ]
+    },
+    {
+      "name": "sbtMinted",
+      "fields": [
+        { "name": "authority", "type": "pubkey", "index": false },
+        { "name": "sbtMint", "type": "pubkey", "index": false },
+        { "name": "sbtTokenAccount", "type": "pubkey", "index": false },
+        { "name": "verificationType", "type": "u8", "index": false }
+      ]
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "InvalidVerificationType", "msg": "Verification type must be 0 (Social), 1 (Proof of Humanity / KYC), or 2 (Asset)." },
+    { "code": 6001, "name": "InvalidExpiryTimestamp", "msg": "Credential expiry timestamp must be in the future." },
+    { "code": 6002, "name": "AlreadyRevoked", "msg": "Credential has already been revoked." },
+    { "code": 6003, "name": "CredentialExpired", "msg": "Credential has expired and must be renewed." },
+    { "code": 6004, "name": "UnauthorizedRevocation", "msg": "Only the credential authority or protocol issuer may revoke." },
+    { "code": 6005, "name": "MathOverflow", "msg": "Arithmetic overflow." }
+  ],
+  "metadata": {
+    "address": "8Fu5G9CZg327MuGpBeMtfXT9dvtzrjSVZ8KfhKgp99U1"
+  }
+}

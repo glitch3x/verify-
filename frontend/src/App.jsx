@@ -10,7 +10,7 @@ import { ENABLE_DEMO, VERIFY_ID_PROGRAM_ID } from './config/env';
 import { SolanaProviders } from './components/SolanaProviders';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { uint8ArrayToBase64 } from './utils/crypto';
-import { anchorCredentialOnChain } from './solana/verifyProgram';
+import { anchorCredentialOnChain, mintSbtOnChain } from './solana/verifyProgram';
 import {
   requestChallenge,
   submitVerification,
@@ -490,6 +490,19 @@ export function AppShell() {
     return updated;
   };
 
+  const handleMintSbt = async (credential) => {
+    if (!isRealWallet || !publicKey) {
+      throw new Error('Connect a real Solana wallet to mint your Token-2022 SBT.');
+    }
+    return mintSbtOnChain({
+      connection,
+      sendTransaction,
+      publicKey,
+      credential,
+      programId: VERIFY_ID_PROGRAM_ID,
+    });
+  };
+
   return (
     <Router>
       <ScrollHandler />
@@ -549,6 +562,7 @@ export function AppShell() {
                   existingCredentials={activeCredentials}
                   onRevokeCredential={handleRevokeCredential}
                   onAnchorCredential={handleAnchorCredential}
+                  onMintSbt={handleMintSbt}
                   onRefreshCredentials={refreshCredentials}
                 />
               }
