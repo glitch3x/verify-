@@ -4,6 +4,7 @@ export const SPL_MEMO_PROGRAM_ID = new PublicKey('MemoSq4gqABAXKb96qnH8TysNcWxMy
 
 const TYPE_CODES = {
   'Social Proof': 0,
+  'Proof of Humanity': 1,
   'Real Identity (KYC)': 1,
   'Asset Verification': 2,
 };

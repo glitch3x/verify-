@@ -409,7 +409,7 @@ pub struct SbtMinted {
 
 #[error_code]
 pub enum VerifyIdError {
-    #[msg("Verification type must be 0 (Social), 1 (KYC), or 2 (Asset).")]
+    #[msg("Verification type must be 0 (Social), 1 (Proof of Humanity / KYC), or 2 (Asset).")]
     InvalidVerificationType,
     #[msg("Credential expiry timestamp must be in the future.")]
     InvalidExpiryTimestamp,
