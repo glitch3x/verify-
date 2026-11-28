@@ -1,0 +1,15 @@
+{
+  "name": "verify-id-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bs58": "^6.0.0",
+    "ioredis": "^6.1.0",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,16 +1,65 @@
-# React + Vite
+# Verify-ID
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Decentralized identity, Proof of Humanity, and Soulbound credentials on **Solana**.
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+├── src/                        # Frontend (React + Vite + Solana Wallet Adapter)
+│   ├── api/verifyApi.js        # REST client for backend API
+│   ├── components/             # SolanaProviders (Wallet Standard, WalletConnect), ErrorBoundary
+│   ├── config/env.js           # Vite environment config
+│   ├── pages/                  # Home, Features, Network, Dashboard, Profile, GateDemo, VerifyCheck, Docs
+│   ├── solana/verifyProgram.js # Solana Anchor + SPL Memo transaction builders
+│   └── utils/crypto.js         # Client-side SHA-256 commitment hashing
+│
+├── backend/                    # Backend API (Node.js + Supabase Postgres / SQLite)
+│   ├── db/schema.sql           # Postgres schema (credentials, profiles, kyc_attestations, indexed_transactions)
+│   ├── db/store.js             # Unified Postgres + Redis / SQLite + Memory data layer
+│   ├── app.js                  # HTTP API routes (OTP, Firecrawl, ElevenLabs, Challenges, Profiles, Indexer)
+│   ├── crosschain.js           # Signed cross-chain attestation helpers
+│   ├── crypto.js               # Ed25519 signature verification & SHA-256 commitments
+│   ├── indexer.js              # Solana RPC verifier & WebSocket/polling program indexer
+│   ├── integrations.js         # Firecrawl web-proof & ElevenLabs voice TTS integrations
+│   ├── issuer.js               # Ed25519 issuer attestation signer
+│   ├── oauth.js                # GitHub & Discord OAuth helpers
+│   ├── webhooks.js             # HMAC-SHA256 KYC webhook verifier
+│   └── server.js               # Entry point (loads .env and starts HTTP server)
+│
+├── programs/verify_id/         # Solana Smart Contract (Anchor / Rust)
+│   ├── Cargo.toml              # Anchor + anchor-spl (Token-2022 NonTransferable SBT)
+│   ├── src/lib.rs              # initialize_protocol, issue_credential, update_credential, revoke_credential, assert_verified, issue_sbt
+│   ├── examples/gated_vault.rs # Example DeFi CPI / PDA verification
+│   └── tests/verify_id.ts      # Anchor program test suite
+│
+└── packages/                   # Integration SDKs for External Apps
+    ├── sdk-react/              # @verify-id/sdk-react (VerifyProvider + useVerify hook)
+    └── sdk-node/               # @verify-id/sdk-node (REST client + Express middleware)
+```
 
-## React Compiler
+## Quick Start (Local Development)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Copy `.env.example` to `.env` and fill in your keys (`DATABASE_URL`, `FIRECRAWL_API_KEY`, `ELEVENLABS_API_KEY`).
+2. Install dependencies:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+3. Start the backend (`http://localhost:4000`) and frontend (`http://localhost:5173`):
+   ```bash
+   npm run dev:server
+   npm run dev
+   ```
 
-## Expanding the ESLint configuration
+## Smart Contract Deployment (Anchor)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+anchor build
+anchor deploy --provider.cluster devnet
+```
+
+Then set `VITE_PROGRAM_ID` and `VERIFY_ID_PROGRAM_ID` in `.env` to your deployed Program ID.
+
+## Production Hosting
+
+- **Frontend (Vercel):** Framework `Vite`, Install `npm install --legacy-peer-deps`, Build `npm run build`, Output `dist`. Set `VITE_API_URL=https://<render-url>/api`.
+- **Backend (Render):** Root Directory `backend` (for fast ~10s installs using `backend/package.json`) or repo root with `npm start`. Set `DATABASE_URL` (Supabase Postgres) and `DATABASE_SSL=true`.
