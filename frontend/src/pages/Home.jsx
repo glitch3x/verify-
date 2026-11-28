@@ -337,8 +337,13 @@ const Home = ({
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(new SpeechSynthesisUtterance(res.text || text));
       }
-    } catch (err) {
-      setLocalFormError(err?.message || 'Voice guide unavailable.');
+    } catch {
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      } else {
+        setLocalFormError('Voice guide unavailable.');
+      }
     } finally {
       setSpeakingGuide(false);
     }
